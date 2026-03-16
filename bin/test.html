@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma. | Modern Digital Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #020617;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --primary: #3b82f6;
+            --primary-grad: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --accent-cyan: #22d3ee;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-grad);
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: white;
+            background: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about { padding: 8rem 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+        .tag { color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; }
+
+        .about h2 { font-size: 3rem; margin: 1rem 0 2rem; line-height: 1.2; }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-box h3 { font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 0.25rem; }
+        .stat-box p { color: var(--text-muted); font-weight: 500; }
+
+        .feature-row { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .feature-icon { 
+            width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); 
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 1.25rem;
+        }
+
+        .hero-btns { display: flex; gap: 1rem; }
+
+        /* --- SERVICES SECTION --- */
+        .services { padding: 6rem 0 10rem; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: 3.5rem; margin-top: 1rem; }
+        .section-header h2 span { color: var(--primary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent);
+            opacity: 0; transition: 0.4s;
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .s-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .service-card p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+        .service-list { list-style: none; margin-bottom: 2rem; }
+        .service-list li { margin-bottom: 0.75rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.75rem; }
+        .service-list li i { color: var(--accent-cyan); font-size: 0.8rem; }
+
+        .explore-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+        }
+        .explore-btn:hover { gap: 0.8rem; color: var(--accent-cyan); }
+
+        /* --- REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .stats-container { justify-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-content reveal">
+                <span class="tag">About Us</span>
+                <h2>We Build Digital Products That Drive Growth</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="150">0</h3>
+                        <p>Projects Delivered</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="85">0</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="12">0</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="95">0</h3>
+                        <p>Client Retention</p>
+                    </div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-icon"><i class="fa fa-bolt"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 0.3rem;">Fast Delivery</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="feature-icon"><i class="fa fa-check-shield"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 0.3rem;">Quality Assured</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi.</p>
+                    </div>
+                </div>
+
+                <div class="hero-btns" style="margin-top: 2rem;">
+                    <a href="#" class="btn btn-primary">Start Your Project</a>
+                    <a href="#" class="btn btn-outline">View Portfolio</a>
+                </div>
+            </div>
+            <div class="about-visual reveal">
+                <div style="width: 100%; height: 500px; background: rgba(59, 130, 246, 0.05); border-radius: 30px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div style="width: 70%; height: 60%; background: #1e293b; border-radius: 20px; box-shadow: 20px 20px 60px rgba(0,0,0,0.5);"></div>
+                    <div style="width: 50%; height: 40%; background: var(--primary-grad); border-radius: 20px; position: absolute; bottom: 10%; right: 5%; opacity: 0.8;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Services</span>
+                <h2>Check Our <span>Services</span></h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Comprehensive Digital Solutions tailored for your brand.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-palette"></i></div>
+                    <h3>Brand Identity Design</h3>
+                    <p>Create memorable brand experiences with strategic design that resonates with your audience.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> Logo & Visual Identity</li>
+                        <li><i class="fa fa-circle-check"></i> Brand Guidelines</li>
+                        <li><i class="fa fa-circle-check"></i> Marketing Materials</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-layer-group"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>Design intuitive, user-centered interfaces that enhance engagement and deliver experiences.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> User Research & Testing</li>
+                        <li><i class="fa fa-circle-check"></i> Wireframing & Prototyping</li>
+                        <li><i class="fa fa-circle-check"></i> Information Design</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Build fast, scalable, and secure web applications using cutting-edge technologies.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> Custom Web Applications</li>
+                        <li><i class="fa fa-circle-check"></i> E-commerce Solutions</li>
+                        <li><i class="fa fa-circle-check"></i> API Integration</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-mobile-alt"></i></div>
+                    <h3>Mobile App Design</h3>
+                    <p>Craft engaging mobile experiences with native and cross-platform designs users love.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> iOS & Android Design</li>
+                        <li><i class="fa fa-circle-check"></i> Cross-platform Solutions</li>
+                        <li><i class="fa fa-circle-check"></i> App Store Optimization</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-bullhorn"></i></div>
+                    <h3>Digital Marketing</h3>
+                    <p>Drive measurable results with data-driven marketing strategies that increase visibility.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> Social Media Marketing</li>
+                        <li><i class="fa fa-circle-check"></i> Content Strategy</li>
+                        <li><i class="fa fa-circle-check"></i> PPC Campaigns</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="s-icon"><i class="fa fa-search-plus"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Improve search rankings and organic traffic with comprehensive SEO strategies.</p>
+                    <ul class="service-list">
+                        <li><i class="fa fa-circle-check"></i> Technical SEO Audit</li>
+                        <li><i class="fa fa-circle-check"></i> Keyword Research</li>
+                        <li><i class="fa fa-circle-check"></i> Link Building</li>
+                    </ul>
+                    <a href="#" class="explore-btn">Explore Service <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- SCROLL REVEAL ANIMATION ---
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- COUNTER ANIMATION ---
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const endValue = parseInt(target.getAttribute('data-target'));
+                    animateValue(target, 0, endValue, 2000);
+                    counterObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 1 });
+
+        document.querySelectorAll('.counter').forEach(count => counterObserver.observe(count));
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = Math.floor(progress * (end - start) + start);
+                
+                if (end === 95) {
+                    obj.innerHTML = current + "%";
+                } else {
+                    obj.innerHTML = current;
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+    </script>
+</body>
+</html>

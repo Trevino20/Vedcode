@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma. Portfolio | Digital Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #071221;
+            --bg-light: #0a1624;
+            --primary-blue: #3b82f6;
+            --accent-blue: #2563eb;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --blue-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding: 80px 0;
+        }
+
+        .workcontainer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- SECTION HEADER --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .label {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .heading {
+            font-size: clamp(32px, 5vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .heading span {
+            color: var(--primary-blue);
+        }
+
+        /* --- FILTER BUTTONS --- */
+        .filter-workcontainer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .filter-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--text-main);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* --- PORTFOLIO GRID --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .portfolio-card {
+            background: #0d1b2e;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .portfolio-card.hidden {
+            display: none;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Card Image */
+        .card-img-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 25px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            height: 45px;
+            overflow: hidden;
+        }
+
+        .tag-workcontainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid var(--glass-border);
+        }
+
+        .view-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .view-link i {
+            transition: var(--transition);
+        }
+
+        .view-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .view-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: var(--blue-gradient);
+            padding: 60px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background: var(--bg-dark);
+            color: white;
+            padding: 16px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: #000;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .cta-section { flex-direction: column; text-align: center; gap: 30px; padding: 40px 20px; }
+            .heading { font-size: 32px; }
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="workcontainer">
+        <div class="section-header reveal">
+            <span class="label">Portfolio</span>
+            <h2 class="heading">Check Our <span>Portfolio</span></h2>
+        </div>
+
+        <div class="filter-workcontainer reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+            <button class="filter-btn" data-filter="branding">Branding</button>
+            <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+            </div>
+
+        <div class="cta-section reveal">
+            <div class="cta-content">
+                <h2>Have a project in mind?</h2>
+                <p>Let’s collaborate to create something exceptional.</p>
+            </div>
+            <a href="#" class="btn-cta">Start Your Project</a>
+        </div>
+    </section>
+
+    <script>
+        // Portfolio Data Array
+        const portfolioData = [
+            { id: 1, category: 'web', title: 'Enterprise Analytics Dashboard', year: '2024', tags: ['React', 'TypeScript', 'Node.js'], desc: 'Real-time data visualization platform for enterprise clients.', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80', badge: 'Featured' },
+            { id: 2, category: 'mobile', title: 'Fitness Tracking Application', year: '2024', tags: ['Flutter', 'Firebase', 'UI/UX'], desc: 'Health and workout tracking mobile app with real-time analytics.', img: 'https://images.unsplash.com/photo-1510017803434-a899398421b3?auto=format&fit=crop&w=600&q=80', badge: '' },
+            { id: 3, category: 'branding', title: 'Tech Startup Brand Identity', year: '2023', tags: ['Logo Design', 'Brand Guide'], desc: 'Complete brand system including logo, packaging, and guidelines.', img: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=600&q=80', badge: 'Award Winner' },
+            { id: 4, category: 'uiux', title: 'Cloud-Based SaaS Platform', year: '2024', tags: ['Figma', 'Prototyping'], desc: 'User interface design for a scalable cloud infrastructure management tool.', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80', badge: '' },
+            { id: 5, category: 'web', title: 'Multi-Vendor E-commerce', year: '2023', tags: ['Next.js', 'Shopify', 'GraphQL'], desc: 'A robust online marketplace with complex vendor management.', img: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=600&q=80', badge: '' },
+            { id: 6, category: 'mobile', title: 'Digital Banking Solution', year: '2024', tags: ['React Native', 'Biometrics'], desc: 'Secure mobile banking experience with AI-driven insights.', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80', badge: 'Featured' },
+            { id: 7, category: 'web', title: 'Property Listing Platform', year: '2023', tags: ['Node.js', 'Maps API'], desc: 'Real estate portal with advanced search and map integration.', img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80', badge: '' },
+            { id: 8, category: 'branding', title: 'Restaurant Chain Rebrand', year: '2023', tags: ['Print Design', 'Packaging'], desc: 'Refreshing the visual identity for a national gourmet food chain.', img: 'https://images.unsplash.com/photo-1600880210119-7591df4272a5?auto=format&fit=crop&w=600&q=80', badge: '' },
+            { id: 9, category: 'uiux', title: 'Patient Management Portal', year: '2023', tags: ['Sketch', 'User Testing'], desc: 'Streamlined healthcare interface for doctors and medical staff.', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80', badge: '' }
+        ];
+
+        const portfolioGrid = document.getElementById('portfolioGrid');
+
+        // Function to Generate Cards
+        function displayPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            
+            portfolioData.forEach(item => {
+                if (filter === 'all' || item.category === filter) {
+                    const card = document.createElement('div');
+                    card.className = 'portfolio-card reveal active';
+                    card.setAttribute('data-category', item.category);
+
+                    const tagsHTML = item.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                    const badgeHTML = item.badge ? `<div class="card-badge">${item.badge}</div>` : '';
+
+                    card.innerHTML = `
+                        <div class="card-img-wrapper">
+                            <img src="${item.img}" alt="${item.title}">
+                            ${badgeHTML}
+                        </div>
+                        <div class="card-content">
+                            <div class="meta-row">
+                                <span>${item.category.replace('uiux', 'UI/UX Design')}</span>
+                                <span>${item.year}</span>
+                            </div>
+                            <h3 class="card-title">${item.title}</h3>
+                            <p class="card-desc">${item.desc}</p>
+                            <div class="tag-workcontainer">${tagsHTML}</div>
+                            <a href="#" class="view-link">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    `;
+                    portfolioGrid.appendChild(card);
+                }
+            });
+        }
+
+        // Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Simple animation effect
+                portfolioGrid.style.opacity = '0';
+                portfolioGrid.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    displayPortfolio(filterValue);
+                    portfolioGrid.style.opacity = '1';
+                    portfolioGrid.style.transform = 'translateY(0)';
+                }, 300);
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Initial Load
+        displayPortfolio();
+        reveal();
+    </script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma | Digital Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --bg-card: #0c1427;
+            --primary: #3b82f6;
+            --accent: #00d2ff;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --gradient: linear-gradient(135deg, #3b82f6 0%, #00d2ff 100%);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Styles --- */
+        section { padding: 100px 10%; }
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background: var(--gradient); color: white; }
+        .btn-outline { border: 1px solid var(--text-dim); color: white; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        
+        .badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        nav.sticky { background: rgba(5, 10, 24, 0.9); backdrop-filter: blur(10px); padding: 15px 10%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--text-main); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            align-items: center; min-height: 100vh;
+            background: radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15), transparent);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; margin-bottom: 30px; max-width: 500px; }
+        .hero-btns { display: flex; gap: 20px; }
+        
+        .hero-img-container { position: relative; display: flex; justify-content: center; }
+        .hero-main-img { width: 100%; max-width: 500px; filter: drop-shadow(0 0 50px rgba(59, 130, 246, 0.4)); }
+        .floating-card {
+            position: absolute; background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px; border-radius: 12px; animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- Services --- */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--bg-card); padding: 40px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);
+        }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .service-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; display: block; }
+        .service-card ul { list-style: none; margin: 20px 0; color: var(--text-dim); }
+        .service-card li { margin-bottom: 8px; font-size: 0.9rem; }
+        .service-card li::before { content: "✓"; color: var(--primary); margin-right: 10px; }
+
+        /* --- Portfolio --- */
+        .filter-btns { text-align: center; margin-bottom: 40px; }
+        .filter-btn { 
+            background: none; border: none; color: var(--text-dim); 
+            margin: 0 15px; cursor: pointer; font-weight: 600; padding-bottom: 5px;
+        }
+        .filter-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .project-card { 
+            background: var(--bg-card); border-radius: 15px; overflow: hidden; 
+            transition: var(--transition); position: relative;
+        }
+        .project-img { width: 100%; height: 250px; background: #1e293b; object-fit: cover; }
+        .project-info { padding: 20px; }
+        .project-info span { color: var(--primary); font-size: 0.8rem; }
+
+        /* --- Testimonials --- */
+        .testimonial-slider { max-width: 800px; margin: 0 auto; text-align: center; overflow: hidden; position: relative; }
+        .slide { display: none; padding: 40px; animation: fadeIn 0.5s ease; }
+        .slide.active { display: block; }
+        .slide p { font-size: 1.5rem; font-style: italic; margin-bottom: 20px; }
+        .client-img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--primary); }
+        
+        /* --- Contact --- */
+        .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        .contact-form { background: var(--bg-card); padding: 40px; border-radius: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 15px; background: #050a18; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px; color: white; outline: none;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+
+        /* --- Footer --- */
+        footer { padding: 80px 10% 20px; background: #020617; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 20px; display: block; }
+        .social-links a { font-size: 1.2rem; color: var(--text-dim); margin-right: 15px; transition: var(--transition); }
+        .social-links a:hover { color: var(--primary); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-dim); font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero, .contact-container { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 3rem; }
+            .hero-btns { justify-content: center; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">Forma<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+            <i class="fa-solid fa-bars menu-toggle" id="mobile-menu"></i>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">New Product Launch</span>
+            <h1>Accelerate Your Business Growth</h1>
+            <p>Our powerful SaaS platform helps modern teams increase productivity by 40% and reduce operational costs. Join 10,000+ companies transforming their workflow.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Start Free Trial <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="btn btn-outline"><i class="fa-solid fa-play"></i> Watch Demo</a>
+            </div>
+        </div>
+        <div class="hero-img-container">
+            <img src="https://via.placeholder.com/500x500/0c1427/3b82f6?text=Digital+Agency+UI" alt="Agency Graphic" class="hero-main-img">
+            <div class="floating-card" style="top: 10%; right: 0;">
+                <h4 style="color:var(--accent)">+127%</h4>
+                <p style="font-size: 0.7rem; color:var(--text-dim)">Revenue Growth</p>
+            </div>
+            <div class="floating-card" style="bottom: 20%; left: -20px;">
+                <h4 style="color:var(--primary)">40%</h4>
+                <p style="font-size: 0.7rem; color:var(--text-dim)">Time Saved</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title">
+            <span class="badge">Services</span>
+            <h2>Comprehensive Digital Solutions</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-pen-nib"></i>
+                <h3>Brand Identity</h3>
+                <ul>
+                    <li>Logo & Visual Identity</li>
+                    <li>Brand Guidelines</li>
+                    <li>Marketing Materials</li>
+                </ul>
+                <a href="#" style="color:var(--primary); text-decoration: none;">Explore Service →</a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>UI/UX Design</h3>
+                <ul>
+                    <li>User Research & Testing</li>
+                    <li>Wireframing & Prototyping</li>
+                    <li>Interaction Design</li>
+                </ul>
+                <a href="#" style="color:var(--primary); text-decoration: none;">Explore Service →</a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>Web Development</h3>
+                <ul>
+                    <li>Custom Web Applications</li>
+                    <li>E-commerce Solutions</li>
+                    <li>API Integration</li>
+                </ul>
+                <a href="#" style="color:var(--primary); text-decoration: none;">Explore Service →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="section-title">
+            <span class="badge">Portfolio</span>
+            <h2>Check Our Recent Work</h2>
+        </div>
+        
+        <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="app">Mobile Apps</button>
+            <button class="filter-btn" data-filter="brand">Branding</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+            <div class="project-card" data-category="web">
+                <div class="project-img" style="background: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80') center/cover;"></div>
+                <div class="project-info">
+                    <span>Web Development / 2024</span>
+                    <h3>Enterprise Analytics Dashboard</h3>
+                </div>
+            </div>
+            <div class="project-card" data-category="brand">
+                <div class="project-img" style="background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80') center/cover;"></div>
+                <div class="project-info">
+                    <span>Branding / 2023</span>
+                    <h3>Minimalist Product Identity</h3>
+                </div>
+            </div>
+            <div class="project-card" data-category="app">
+                <div class="project-img" style="background: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=500&q=80') center/cover;"></div>
+                <div class="project-info">
+                    <span>Mobile App / 2024</span>
+                    <h3>Fitness Tracking Platform</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" style="background: rgba(59, 130, 246, 0.03);">
+        <div class="section-title">
+            <span class="badge">Testimonials</span>
+            <h2>What Our Clients Say</h2>
+        </div>
+        <div class="testimonial-slider">
+            <div class="slide active">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="client-img" alt="Client">
+                <p>"Forma transformed our digital presence. Their team is exceptionally talented and delivered results beyond our expectations."</p>
+                <h4>Sarah Jenkins</h4>
+                <small style="color:var(--text-dim)">CEO, TechFlow</small>
+            </div>
+            <div class="slide">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="client-img" alt="Client">
+                <p>"The best investment we've made this year. Our conversion rates increased by 60% within the first month of launch."</p>
+                <h4>Marcus Wilson</h4>
+                <small style="color:var(--text-dim)">Founder, GreenStep</small>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-outline" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="btn btn-outline" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="badge">Contact Us</span>
+                <h2>Ready to Transform Your Digital Presence?</h2>
+                <p style="color:var(--text-dim); margin-bottom: 30px;">Let's build something extraordinary together. Our team is ready to bring your vision to life.</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-envelope" style="color:var(--primary); margin-right: 15px;"></i>
+                    <span>hello@forma-agency.com</span>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-phone" style="color:var(--primary); margin-right: 15px;"></i>
+                    <span>+1 (555) 234-5678</span>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-location-dot" style="color:var(--primary); margin-right: 15px;"></i>
+                    <span>5022 Market St, San Francisco, CA</span>
+                </div>
+            </div>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <span class="logo footer-logo">Forma<span>.</span></span>
+                <p style="color:var(--text-dim); margin-bottom: 20px;">Crafting engaging digital experiences that drive growth and transform businesses for the modern era.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul style="list-style: none; color: var(--text-dim); margin-top: 15px;">
+                    <li>Web Design</li>
+                    <li>Development</li>
+                    <li>Marketing</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Links</h4>
+                <ul style="list-style: none; color: var(--text-dim); margin-top: 15px;">
+                    <li>About Us</li>
+                    <li>Portfolio</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Newsletter</h4>
+                <div class="form-group" style="margin-top: 15px;">
+                    <input type="email" placeholder="Email">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Forma Digital Agency. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navbar
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('sticky', window.scrollY > 50);
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                        project.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Testimonial Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(n) {
+            slides.forEach(s => s.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        // Form Validation
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent successfully.');
+            e.target.reset();
+        });
+
+        // Mobile Menu Toggle (Simple version)
+        document.getElementById('mobile-menu').addEventListener('click', () => {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            links.style.flexDirection = 'column';
+            links.style.position = 'absolute';
+            links.style.top = '70px';
+            links.style.left = '0';
+            links.style.width = '100%';
+            links.style.background = '#050a18';
+            links.style.padding = '20px';
+        });
+    </script>
+</body>
+</html>
